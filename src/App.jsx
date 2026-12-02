@@ -12,6 +12,8 @@ export default function App() {
     return (
         <>
             <h1>{minutes}:{seconds.toString().padStart(2, "0")}</h1>
+            <button>{isRunning? "Pause" : "Start"}</button>
+            <button>Reset</button>
         </>
     )
 }
