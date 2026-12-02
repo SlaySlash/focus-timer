@@ -9,11 +9,20 @@ export default function App() {
 
     const minutes = Math.floor(secondsLeft / 60)
     const seconds = secondsLeft % 60
+    React.useEffect(() => {
+        if(!isRunning) return
+
+        const id = setInterval(() => {
+            setSecondsLeft(prev => prev - 1)
+        }, 1000);
+
+        return()=> clearInterval(id)
+    },[isRunning])
     return (
         <>
             <h1>{minutes}:{seconds.toString().padStart(2, "0")}</h1>
-            <button>{isRunning? "Pause" : "Start"}</button>
-            <button>Reset</button>
+            <button onClick ={() => setIsRunning(prev => !prev)}>{isRunning ? "Pause" : "Start"}</button>
+            <button onClick={() => setSecondsLeft(25 * 60)}>Reset</button>
         </>
     )
 }
