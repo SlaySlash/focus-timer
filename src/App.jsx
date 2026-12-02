@@ -1,15 +1,21 @@
 import React from "react"
 
+const DURATIONS = {
+        focus: 25 * 60,
+        rest: 5 * 60,
+    }
+
 export default function App() {
     const [isRunning, setIsRunning] = React.useState(false)
     const [mode, setMode] = React.useState("focus")
     const [task, setTask] = React.useState("")
     const [history, setHistory] = React.useState([])
-    const [secondsLeft, setSecondsLeft] = React.useState(25 * 60)
+    const [secondsLeft, setSecondsLeft] = React.useState(DURATIONS.focus)
 
     const minutes = Math.floor(secondsLeft / 60)
     const seconds = secondsLeft % 60
     const isFinished = secondsLeft <= 0
+     
     React.useEffect(() => {
         if(!isRunning) return
 
@@ -24,17 +30,17 @@ export default function App() {
         if(isFinished){
             setIsRunning(false)
         }
-    },[secondsLeft])
+    },[isFinished])
 
     function handleReset(){
         setIsRunning(false);
-        setSecondsLeft(25*60);
+        setSecondsLeft(DURATIONS[mode]);
     }
 
     return (
         <>
             <h1>{minutes}:{seconds.toString().padStart(2, "0")}</h1>
-            <button onClick ={() => setIsRunning(prev => !prev)} disabled = {isFinished ? true : false}>{isRunning ? "Pause" : "Start"}</button>
+            <button onClick ={() => setIsRunning(prev => !prev)} disabled = {isFinished}>{isRunning ? "Pause" : "Start"}</button>
             <button onClick={handleReset}>Reset</button>
             {isFinished && <p>Count down finished!</p>}
         </>
