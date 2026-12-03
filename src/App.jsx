@@ -39,16 +39,24 @@ export default function App() {
     function switchMode(newMode){
         setIsRunning(false);
         setSecondsLeft(DURATIONS[newMode]);
-        setMode(newMode)
+        setMode(newMode);
     }
 
     return (
         <>
-            <h1>{minutes}:{seconds.toString().padStart(2, "0")}</h1>
-            <button onClick ={() => setIsRunning(prev => !prev)} disabled = {isFinished}>{isRunning ? "Pause" : "Start"}</button>
+            <h1>{mode === "focus" ? "Focus time" : "Break time!"}</h1> 
+            <h2>{minutes}:{seconds.toString().padStart(2, "0")}</h2>
+            <button onClick ={() => setIsRunning(prev => !prev)} disabled = {isFinished}>{isRunning ? "Pause" : "Start"}</button>            
             <button onClick={handleReset}>Reset</button>
-            <button onClick={() => switchMode("rest")}>Break</button>
-            <button onClick={() => switchMode("focus")}>Focus</button>
+            <button onClick={() => switchMode("rest")} disabled = {isRunning}>Break</button>
+            <button onClick={() => switchMode("focus")} disabled={isRunning}>Focus</button>
+            {task && <p>I'm working on {task}</p>}
+            <input 
+            type="text" value={task}
+            onChange={(e) => setTask(e.target.value)}
+            placeholder="What are you working on..."
+            />
+            
             {isFinished && <p>Count down finished!</p>}
         </>
     )
