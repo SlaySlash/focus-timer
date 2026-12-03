@@ -17,7 +17,7 @@ export default function App() {
     const isFinished = secondsLeft <= 0
      
     React.useEffect(() => {
-        if(!isRunning) return
+        if(!isRunning) return;
 
         const id = setInterval(() => {
             setSecondsLeft(prev => prev - 1)
@@ -28,7 +28,7 @@ export default function App() {
 
     React.useEffect(() => {
         if(isFinished){
-            setIsRunning(false)
+            setIsRunning(false);
         }
     },[isFinished])
 
@@ -36,12 +36,19 @@ export default function App() {
         setIsRunning(false);
         setSecondsLeft(DURATIONS[mode]);
     }
+    function switchMode(newMode){
+        setIsRunning(false);
+        setSecondsLeft(DURATIONS[newMode]);
+        setMode(newMode)
+    }
 
     return (
         <>
             <h1>{minutes}:{seconds.toString().padStart(2, "0")}</h1>
             <button onClick ={() => setIsRunning(prev => !prev)} disabled = {isFinished}>{isRunning ? "Pause" : "Start"}</button>
             <button onClick={handleReset}>Reset</button>
+            <button onClick={() => switchMode("rest")}>Break</button>
+            <button onClick={() => switchMode("focus")}>Focus</button>
             {isFinished && <p>Count down finished!</p>}
         </>
     )
