@@ -29,7 +29,13 @@ export default function App() {
     React.useEffect(() => {
         if(isFinished){
             setIsRunning(false);
+           
+            if(mode === "focus"){
+            setHistory(prev => [...prev, task])
         }
+        }
+
+        
     },[isFinished])
 
     function handleReset(){
@@ -41,6 +47,8 @@ export default function App() {
         setSecondsLeft(DURATIONS[newMode]);
         setMode(newMode);
     }
+
+   
 
     return (
         <>
@@ -56,7 +64,7 @@ export default function App() {
             onChange={(e) => setTask(e.target.value)}
             placeholder="What are you working on..."
             />
-            
+            <ul>{history.map((item, index) => <li key={index}>{item}</li>)}</ul>
             {isFinished && <p>Count down finished!</p>}
         </>
     )
