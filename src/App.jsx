@@ -10,7 +10,7 @@ export default function App() {
     const [mode, setMode] = React.useState("focus")
     const [task, setTask] = React.useState("")
     const [history, setHistory] = React.useState([])
-    const [secondsLeft, setSecondsLeft] = React.useState(DURATIONS.focus)
+    const [secondsLeft, setSecondsLeft] = React.useState(3)
 
     const minutes = Math.floor(secondsLeft / 60)
     const seconds = secondsLeft % 60
@@ -31,7 +31,12 @@ export default function App() {
             setIsRunning(false);
            
             if(mode === "focus"){
-            setHistory(prev => [...prev, task])
+            setHistory(prev => [...prev, {
+                id: Date.now(),
+                task: task,
+                finishedAt: new Date().toLocaleTimeString()
+            }])
+
         }
         }
 
@@ -64,7 +69,7 @@ export default function App() {
             onChange={(e) => setTask(e.target.value)}
             placeholder="What are you working on..."
             />
-            <ul>{history.map((item, index) => <li key={index}>{item}</li>)}</ul>
+            <ul>{history.map((item) => <li key={item.id}>{item.task} {item.finishedAt}</li>)}</ul>
             {isFinished && <p>Count down finished!</p>}
         </>
     )
