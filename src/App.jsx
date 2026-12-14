@@ -9,7 +9,10 @@ export default function App() {
     const [isRunning, setIsRunning] = React.useState(false)
     const [mode, setMode] = React.useState("focus")
     const [task, setTask] = React.useState("")
-    const [history, setHistory] = React.useState([])
+    const [history, setHistory] = React.useState(() =>{
+        const saved = localStorage.getItem("history") 
+        return saved === null ? [] : JSON.parse(saved);
+    })
     const [secondsLeft, setSecondsLeft] = React.useState(3)
 
     const minutes = Math.floor(secondsLeft / 60)
@@ -43,6 +46,10 @@ export default function App() {
         
     },[isFinished])
 
+    React.useEffect(() => {
+        localStorage.setItem("history", JSON.stringify(history))
+    },[history])
+
     function handleReset(){
         setIsRunning(false);
         setSecondsLeft(DURATIONS[mode]);
@@ -74,5 +81,3 @@ export default function App() {
         </>
     )
 }
-
-
