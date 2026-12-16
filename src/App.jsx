@@ -1,6 +1,7 @@
 import React from "react"
 import History from "./components/History"
 import TaskInput from "./components/TaskInput"
+import Buttons from "./components/Buttons"
 
 const DURATIONS = {
         focus: 25 * 60,
@@ -68,10 +69,13 @@ export default function App() {
         <>
             <h1>{mode === "focus" ? "Focus time" : "Break time!"}</h1> 
             <h2>{minutes}:{seconds.toString().padStart(2, "0")}</h2>
-            <button onClick ={() => setIsRunning(prev => !prev)} disabled = {isFinished}>{isRunning ? "Pause" : "Start"}</button>            
-            <button onClick={handleReset}>Reset</button>
-            <button onClick={() => switchMode("rest")} disabled = {isRunning}>Break</button>
-            <button onClick={() => switchMode("focus")} disabled={isRunning}>Focus</button>
+            <Buttons
+                isRunning={isRunning}
+                setIsRunning={setIsRunning}
+                isFinished={isFinished}
+                switchMode={switchMode}
+                handleReset={handleReset}
+            />
             <TaskInput  setTask={setTask} task={task}/>
             <History history={history}/>
             {isFinished && <p>Count down finished!</p>}
