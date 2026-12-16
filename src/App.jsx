@@ -1,4 +1,6 @@
 import React from "react"
+import History from "./components/History"
+import TaskInput from "./components/TaskInput"
 
 const DURATIONS = {
         focus: 25 * 60,
@@ -70,14 +72,10 @@ export default function App() {
             <button onClick={handleReset}>Reset</button>
             <button onClick={() => switchMode("rest")} disabled = {isRunning}>Break</button>
             <button onClick={() => switchMode("focus")} disabled={isRunning}>Focus</button>
-            {task && <p>I'm working on {task}</p>}
-            <input 
-            type="text" value={task}
-            onChange={(e) => setTask(e.target.value)}
-            placeholder="What are you working on..."
-            />
-            <ul>{history.map((item) => <li key={item.id}>{item.task} {item.finishedAt}</li>)}</ul>
+            <TaskInput  setTask={setTask} task={task}/>
+            <History history={history}/>
             {isFinished && <p>Count down finished!</p>}
+
         </>
     )
 }
