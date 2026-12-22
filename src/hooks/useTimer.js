@@ -2,7 +2,7 @@ import React from "react"
 
 export default function useTimer(initialSeconds) {
     const [isRunning, setIsRunning] = React.useState(false);
-    const [secondsLeft, setSecondsLeft] = React.useState(3);
+    const [secondsLeft, setSecondsLeft] = React.useState(initialSeconds);
 
     const minutes = Math.floor(secondsLeft / 60)
     const seconds = secondsLeft % 60

@@ -1,0 +1,23 @@
+.timer{
+    margin: 0 auto;
+    text-align: center;
+    max-width: 500px;
+}
+.timer h2{
+    font-size: 8rem;
+}
+.controls{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.controls button{
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+.controls button:disabled{
+    opacity: 0.4;
+}

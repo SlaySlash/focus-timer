@@ -3,6 +3,7 @@ import History from "./components/History"
 import TaskInput from "./components/TaskInput"
 import Buttons from "./components/Buttons"
 import useTimer from "./hooks/useTimer"
+import "./App.css"
 
 const DURATIONS = {
         focus: 25 * 60,
@@ -53,7 +54,7 @@ export default function App() {
    
 
     return (
-        <>
+        <main className="timer">
             <h1>{mode === "focus" ? "Focus time" : "Break time!"}</h1> 
             <h2>{minutes}:{seconds.toString().padStart(2, "0")}</h2>
             <Buttons
@@ -67,6 +68,6 @@ export default function App() {
             <History history={history}/>
             {isFinished && <p>Count down finished!</p>}
 
-        </>
+        </main>
     )
 }
