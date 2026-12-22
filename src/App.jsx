@@ -2,6 +2,7 @@ import React from "react"
 import History from "./components/History"
 import TaskInput from "./components/TaskInput"
 import Buttons from "./components/Buttons"
+import useTimer from "./hooks/useTimer"
 
 const DURATIONS = {
         focus: 25 * 60,
@@ -9,28 +10,14 @@ const DURATIONS = {
     }
 
 export default function App() {
-    const [isRunning, setIsRunning] = React.useState(false)
+    const {minutes, seconds, isRunning, setIsRunning, isFinished, setSecondsLeft } = useTimer(DURATIONS.focus)
+
     const [mode, setMode] = React.useState("focus")
     const [task, setTask] = React.useState("")
     const [history, setHistory] = React.useState(() =>{
         const saved = localStorage.getItem("history") 
         return saved === null ? [] : JSON.parse(saved);
     })
-    const [secondsLeft, setSecondsLeft] = React.useState(3)
-
-    const minutes = Math.floor(secondsLeft / 60)
-    const seconds = secondsLeft % 60
-    const isFinished = secondsLeft <= 0
-     
-    React.useEffect(() => {
-        if(!isRunning) return;
-
-        const id = setInterval(() => {
-            setSecondsLeft(prev => prev - 1)
-        }, 1000);
-
-        return()=> clearInterval(id)
-    },[isRunning])
 
     React.useEffect(() => {
         if(isFinished){
