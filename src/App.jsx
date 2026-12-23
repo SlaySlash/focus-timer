@@ -20,6 +20,11 @@ export default function App() {
         return saved === null ? [] : JSON.parse(saved);
     })
 
+    
+    React.useEffect(() =>{
+        document.title = `${minutes}:${seconds.toString().padStart(2, "0")} ${mode}`
+    },[minutes, seconds, mode])
+
     React.useEffect(() => {
         if(isFinished){
             setIsRunning(false);
